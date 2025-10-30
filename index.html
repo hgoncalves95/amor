@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amor ❤️</title>
+
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom right, #ffb6c1, #ff69b4);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+    margin: 0;
+  }
+
+  h1 {
+    margin-top: 30px;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 4px #c71585;
+  }
+
+  .main-photo {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid white;
+    margin: 20px auto;
+    box-shadow: 0 0 15px #ff1493;
+  }
+
+  .love-text {
+    font-size: 1.3em;
+    max-width: 600px;
+    margin: 10px auto 20px;
+  }
+
+  button {
+    background-color: white;
+    color: #ff1493;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 10px #fff;
+  }
+
+  button:hover {
+    background-color: #ff1493;
+    color: white;
+    transform: scale(1.1);
+  }
+
+  .carousel {
+    display: none;
+    margin-top: 30px;
+    position: relative;
+  }
+
+  .carousel img {
+    width: 250px;
+    height: 250px;
+    border-radius: 15px;
+    object-fit: cover;
+    margin: 10px;
+    border: 3px solid white;
+    box-shadow: 0 0 10px #fff;
+  }
+
+  .hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .heart {
+    position: absolute;
+    color: red;
+    font-size: 20px;
+    animation: float 5s linear infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+  }
+
+  #counter {
+    margin-top: 30px;
+    font-size: 1.3em;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+  <h1>💖 eu te amo, meu amor 💖</h1>
+
+  <img src="amor1.jpg" alt="nossa foto" class="main-photo">
+
+  <p class="love-text">
+    Você é a melhor parte dos meus dias, a razão do meu sorriso e o amor da minha vida.
+  </p>
+
+  <button id="surpriseBtn">Clique aqui para uma surpresa 💌</button>
+
+  <div class="carousel" id="carousel">
+    <div id="photoContainer"></div>
+    <div id="counter"></div>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <audio id="music" src="Djavan - Um Amor Puro (Áudio Oficial) [Af7ieNv0wXY].mp3"></audio>
+
+<script>
+  const btn = document.getElementById('surpriseBtn');
+  const carousel = document.getElementById('carousel');
+  const music = document.getElementById('music');
+  const heartsContainer = document.getElementById('hearts');
+  const counter = document.getElementById('counter');
+
+  const fotos = [
+    "amor2.jpg",
+    "amor3.jpg",
+    "amor4.jpg",
+    "amor5.jpg"
+  ];
+
+  const photoContainer = document.getElementById("photoContainer");
+
+  fotos.forEach(src => {
+    const img = document.createElement("img");
+    img.src = src;
+    photoContainer.appendChild(img);
+  });
+
+  // ❤️ Data de início do namoro
+  const dataInicio = new Date(2025, 2, 5); // 5 de março de 2025
+
+  btn.addEventListener('click', () => {
+    carousel.style.display = "block";
+    music.play();
+    gerarCoracoes();
+    contarDias();
+  });
+
+  function gerarCoracoes() {
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerText = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      heartsContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }, 300);
+  }
+
+  function contarDias() {
+    const hoje = new Date();
+    const diffTime = Math.abs(hoje - dataInicio);
+    const diffDias = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+    counter.innerText = `Estamos juntos há ${diffDias} dias ❤️`;
+  }
+</script>
+
+</body>
+</html>
+
